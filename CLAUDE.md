@@ -11,3 +11,4 @@ When creating a pull request, add usage examples for user-facing changes to the 
 When opening a new pull request, use the Linear MCP if available to link to related issues, or create a new issue from the PR description.
 Keep PR descriptions up-to-date with changes.
 Default credentials are stored in .env.local in the repository root or inside ~/.e2b/config.json.
+Dependency PRs: merge them yourself when CI is green and the Garnet record shows no new workload process or network destination (runner background does not count); otherwise leave the PR open and say why.
