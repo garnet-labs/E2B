@@ -33,7 +33,7 @@ function getRuntime(): { runtime: Runtime; version: string } {
   }
 
   // Check the explicit Workers marker before the generic Node check — Node
-  // compatibility shims (workerd's nodejs_compat, vitest-pool-workers) can
+  // compatibility shims (workerd's nodejs_compat, vitest-plugin) can
   // populate process.release.name inside Workers.
   if ((globalThis as any).navigator?.userAgent === 'Cloudflare-Workers') {
     return { runtime: 'cloudflare-worker', version: 'unknown' }
@@ -173,17 +173,11 @@ export function toDispatchableStream(stream: ReadableStream): ReadableStream {
 
 /**
  * Data that can be uploaded to the sandbox: buffered (`string`, `ArrayBuffer`,
- * `Uint8Array` such as a Node.js `Buffer`, `Blob`) or streamed (`ReadableStream`,
- * or any `AsyncIterable` of byte chunks such as an async generator or a Node.js
- * `Readable`).
+ * `Blob`) or streamed (`ReadableStream`, or any `AsyncIterable` of byte chunks
+ * such as an async generator or a Node.js `Readable`).
  */
 export type UploadData =
-  | string
-  | ArrayBuffer
-  | Uint8Array
-  | Blob
-  | ReadableStream
-  | AsyncIterable<Uint8Array>
+  string | ArrayBuffer | Blob | ReadableStream | AsyncIterable<Uint8Array>
 
 /**
  * Whether `data` is streamed rather than buffered.
@@ -257,7 +251,7 @@ function asyncIterableToStream(
 /**
  * Upload data that is held in memory, as opposed to streamed.
  */
-export type BufferedUploadData = string | ArrayBuffer | Uint8Array | Blob
+export type BufferedUploadData = string | ArrayBuffer | Blob
 
 /**
  * Convert in-memory data to a Blob, avoiding unnecessary conversions when
@@ -273,9 +267,9 @@ export async function toBlob(data: BufferedUploadData): Promise<Blob> {
   if (isBlobLike(data)) {
     return new Blob([await data.arrayBuffer()], { type: data.type })
   }
-  // String, ArrayBuffer or Uint8Array - create Blob. Cross-realm buffers need
-  // no special handling: buffer sources are recognized by V8, not by brand.
-  return new Blob([data as BlobPart])
+  // String or ArrayBuffer - create Blob. A cross-realm ArrayBuffer needs no
+  // special handling: buffer sources are recognized by V8, not by brand.
+  return new Blob([data])
 }
 
 // Characters that are safe to leave unquoted in a POSIX shell, matching the
