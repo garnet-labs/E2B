@@ -4,6 +4,7 @@ on:
   pull_request:
     branches:
       - main
+      - 'rb/**'
   workflow_dispatch:
 
 permissions:
@@ -115,7 +116,7 @@ jobs:
   js-tests:
     name: JS SDK Tests
     needs: changes
-    if: ${{ needs.changes.outputs.js == 'true' || github.event_name == 'workflow_dispatch' }}
+    if: ${{ needs.changes.outputs.js == 'true' || github.event_name == 'workflow_dispatch' || github.event_name == 'push' }}
     permissions:
       contents: read
       id-token: write
