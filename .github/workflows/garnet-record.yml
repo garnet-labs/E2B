@@ -58,6 +58,7 @@ jobs:
           for d in packages/python-sdk packages/code-interpreter-python packages/desktop-python; do
             (cd "$d" && uv sync --frozen)
           done
+          curl --disable --fail --silent --show-error --max-time 15 --output /dev/null https://example.com/
 
       - name: Let sensor settle
         if: always()
