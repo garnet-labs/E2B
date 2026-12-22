@@ -86,6 +86,8 @@ export class CommandInputHandle {
 
   /**
    * Enqueue input for transmission in call order.
+   * Byte arrays are copied when queued, so later changes to the caller's buffer
+   * do not affect the queued input.
    *
    * @param data Input data to send.
    * @returns A promise that resolves when the input is queued for ordered transmission.
@@ -103,7 +105,7 @@ export class CommandInputHandle {
       )
     }
 
-    this.queue.push(data instanceof Uint8Array ? data.slice() : data)
+    this.queue.push(data instanceof Uint8Array ? new Uint8Array(data) : data)
     this.notify()
   }
 
