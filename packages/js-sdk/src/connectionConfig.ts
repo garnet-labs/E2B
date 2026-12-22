@@ -171,7 +171,8 @@ export type ConnectionConfigOpts = ConnectionOpts
  * Build an `AbortSignal` that combines an optional request-timeout signal
  * (via `AbortSignal.timeout`) with an optional user-provided signal.
  *
- * Returns `undefined` when neither input would produce a signal.
+ * A timeout of `0` or `undefined` disables the timeout. Without a timeout,
+ * returns the user signal if provided, or `undefined` otherwise.
  *
  * @internal
  */
