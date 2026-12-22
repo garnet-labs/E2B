@@ -56,6 +56,7 @@ export abstract class Paginator<T, O extends ConnectionOpts = ConnectionOpts> {
    * after fetching a page.
    */
   protected updatePagination(response: Response) {
+    // An absent or empty cursor marks the last page.
     this._nextToken = response.headers.get('x-next-token') || undefined
     this._hasNext = !!this._nextToken
   }
