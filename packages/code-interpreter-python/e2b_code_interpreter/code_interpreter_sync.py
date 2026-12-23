@@ -44,7 +44,7 @@ class Sandbox(BaseSandbox):
 
     Check docs [here](https://e2b.dev/docs).
 
-    Use the `Sandbox.create()` to create a new sandbox.
+    Call `Sandbox.create()` to create a sandbox from synchronous Python code.
 
     Example:
     ```python

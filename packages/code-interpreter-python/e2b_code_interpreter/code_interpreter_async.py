@@ -48,7 +48,7 @@ class AsyncSandbox(BaseAsyncSandbox):
 
     Check docs [here](https://e2b.dev/docs).
 
-    Use the `AsyncSandbox.create()` to create a new sandbox.
+    Await `AsyncSandbox.create()` to create a sandbox from asynchronous Python code.
 
     Example:
     ```python
