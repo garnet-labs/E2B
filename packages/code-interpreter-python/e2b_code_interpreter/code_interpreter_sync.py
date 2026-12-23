@@ -42,9 +42,9 @@ class Sandbox(BaseSandbox):
     - Run isolated code
     - Access the internet
 
-    Check docs [here](https://e2b.dev/docs).
+    See the [E2B documentation](https://e2b.dev/docs).
 
-    Use the `Sandbox.create()` to create a new sandbox.
+    Call `Sandbox.create()` to create a new sandbox.
 
     Example:
     ```python

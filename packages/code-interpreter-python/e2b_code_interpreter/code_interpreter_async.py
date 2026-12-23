@@ -46,9 +46,9 @@ class AsyncSandbox(BaseAsyncSandbox):
     - Run isolated code
     - Access the internet
 
-    Check docs [here](https://e2b.dev/docs).
+    See the [E2B documentation](https://e2b.dev/docs).
 
-    Use the `AsyncSandbox.create()` to create a new sandbox.
+    Await `AsyncSandbox.create()` to create a new sandbox.
 
     Example:
     ```python
