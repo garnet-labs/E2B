@@ -117,9 +117,9 @@ class AsyncSandbox(BaseAsyncSandbox):
         request_timeout: Optional[float] = None,
     ) -> Execution:
         """
-        Runs the code for the specified language.
+        Runs code in the selected language.
 
-        Specify the `language` or `context` option to run the code as a different language or in a different `Context`.
+        To run code in a specific `Context`, use `context` instead of `language`.
         If no language is specified, Python is used.
 
         You can reference previously defined variables, imports, and functions in the code.
