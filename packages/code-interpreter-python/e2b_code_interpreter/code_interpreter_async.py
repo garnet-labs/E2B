@@ -350,7 +350,7 @@ class AsyncSandbox(BaseAsyncSandbox):
         """
         List all contexts.
 
-        :return: List of contexts.
+        :return: A list of :class:`Context` objects.
         """
         try:
             headers = {

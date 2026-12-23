@@ -347,7 +347,7 @@ class Sandbox(BaseSandbox):
         """
         List all contexts.
 
-        :return: List of contexts.
+        :return: A list of :class:`Context` objects.
         """
         try:
             headers: Dict[str, str] = {
